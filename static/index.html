@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Iron Trail Chevrolet — BDC Agent</title>
+<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="logo-mark">IT</div>
+        <div>
+            <div class="brand-title">Iron Trail Chevrolet</div>
+            <div class="brand-sub">AI Business Development Center</div>
+        </div>
+    </div>
+    <div class="status-cluster" id="statusCluster"></div>
+</header>
+
+<main class="layout">
+    <!-- Stats row -->
+    <section class="stats" id="statsRow"></section>
+
+    <!-- Two-column workbench -->
+    <section class="workbench">
+        <!-- Lead list -->
+        <aside class="panel leads-panel">
+            <div class="panel-header">
+                <h2>Leads</h2>
+                <button class="btn-primary" id="newLeadBtn">+ New Lead</button>
+            </div>
+            <div class="filter-row">
+                <input id="leadSearch" placeholder="Search name, email, phone..." />
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                </select>
+            </div>
+            <ul class="lead-list" id="leadList"></ul>
+        </aside>
+
+        <!-- Detail / agent workbench -->
+        <section class="panel detail-panel">
+            <div id="detailEmpty" class="empty-state">
+                <h3>Select a lead to start working</h3>
+                <p>The AI BDC agent can call, text, or email any lead with TCPA consent. Communications sync to DriveCentric CRM in real time.</p>
+            </div>
+
+            <div id="detailContent" class="hidden">
+                <header class="detail-header">
+                    <div>
+                        <h2 id="leadName"></h2>
+                        <div class="meta-row" id="leadMeta"></div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-ghost" id="editLeadBtn">Edit</button>
+                    </div>
+                </header>
+
+                <div class="agent-controls">
+                    <h3>Send via AI agent</h3>
+                    <div class="control-grid">
+                        <label>
+                            Channel
+                            <select id="channelSel">
+                                <option value="sms">SMS</option>
+                                <option value="email">Email</option>
+                                <option value="voice">Voice call</option>
+                            </select>
+                        </label>
+                        <label>
+                            Objective
+                            <select id="objectiveSel">
+                                <option value="first_touch">First touch</option>
+                                <option value="followup">Follow-up</option>
+                                <option value="appointment_confirm">Confirm appointment</option>
+                                <option value="trade_cycle">Trade cycle</option>
+                                <option value="service_followup">Service follow-up</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </label>
+                    </div>
+                    <textarea id="customInstructions" placeholder="Optional custom instructions for the agent..."></textarea>
+                    <div class="preview-box hidden" id="previewBox">
+                        <div class="preview-label">AI draft preview</div>
+                        <pre id="previewText"></pre>
+                    </div>
+                    <div class="button-row">
+                        <button class="btn-ghost" id="previewBtn">Preview draft</button>
+                        <button class="btn-primary" id="sendBtn">Send</button>
+                    </div>
+                </div>
+
+                <div class="comms-log">
+                    <h3>Communication log</h3>
+                    <ul class="comms-list" id="commsList"></ul>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+
+<!-- New lead modal -->
+<div class="modal hidden" id="newLeadModal">
+    <div class="modal-card">
+        <h3>New lead</h3>
+        <form id="newLeadForm">
+            <div class="form-grid">
+                <label>First name<input name="first_name" required /></label>
+                <label>Last name<input name="last_name" /></label>
+                <label>Email<input name="email" type="email" /></label>
+                <label>Phone<input name="phone" placeholder="+1218..." /></label>
+                <label>Source
+                    <select name="source">
+                        <option>website</option><option>walk_in</option>
+                        <option>phone_in</option><option>third_party</option>
+                        <option>service</option><option>repeat_customer</option>
+                    </select>
+                </label>
+                <label>Intent
+                    <select name="intent">
+                        <option>sales</option><option>service</option>
+                        <option>parts</option><option>finance</option>
+                        <option>trade_in</option><option>other</option>
+                    </select>
+                </label>
+                <label class="span-2">Vehicle of interest<input name="vehicle_of_interest" /></label>
+                <label class="span-2">Trade-in<input name="trade_in" /></label>
+                <label class="span-2">Notes<textarea name="notes"></textarea></label>
+                <label class="checkbox span-2">
+                    <input type="checkbox" name="tcpa_consent" />
+                    TCPA consent (required for outbound voice/SMS)
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" id="cancelNewLead">Cancel</button>
+                <button type="submit" class="btn-primary">Create lead</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
